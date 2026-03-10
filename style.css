@@ -1,0 +1,762 @@
+/* ═══════════════════════════════════════════════════════════
+   L. NYEMBO BARBERSHOP — style.css
+   Color Palette (extracted from video frames):
+     --cream:   #F5DFC0  (hero & footer bg)
+     --black:   #0A0A0A  (pricing, gallery, commitment bg)
+     --accent:  #C0347A  (top bar & scrollbar accent)
+     --gold:    #C8924A  (tool imagery)
+     --text-dk: #1A1A1A  (headings on light bg)
+     --text-lt: #FFFFFF  (text on dark bg)
+     --divider: rgba(255,255,255,0.18)
+   Typography: Figtree (Google Fonts) — matches the geometric
+     sans-serif with varying weights seen throughout the video.
+═══════════════════════════════════════════════════════════ */
+
+/* ── CSS VARIABLES ───────────────────────────────────────── */
+:root {
+  --cream:    #F5DFC0;
+  --cream-lt: #FAF0E4;
+  --black:    #0A0A0A;
+  --black-2:  #111111;
+  --accent:   #C0347A;
+  --gold:     #C8924A;
+  --text-dk:  #1A1A1A;
+  --text-lt:  #FFFFFF;
+  --text-muted: rgba(255,255,255,0.65);
+  --divider-dark: rgba(255,255,255,0.15);
+  --divider-light: rgba(26,26,26,0.2);
+  --font: 'Figtree', sans-serif;
+  --transition: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── RESET & BASE ────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  background: var(--black);
+  color: var(--text-lt);
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* ── TOP ACCENT BAR ──────────────────────────────────────── */
+.accent-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--accent);
+  z-index: 1000;
+}
+
+/* ── HEADER / NAV ────────────────────────────────────────── */
+
+.site-header {
+  position: fixed;
+  top: 3px;
+  left: 0;
+  width: 100%;
+  z-index: 900;
+
+  transition:
+    background 0.35s var(--transition),
+    backdrop-filter 0.35s var(--transition);
+}
+
+/* Frosted background after scrolling */
+
+.site-header.scrolled {
+  background: rgba(10,10,10,0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+
+/* NAV CONTAINER */
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 2rem;
+  padding: 1.2rem 2.5rem;
+
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+
+/* LOGO */
+
+.nav-logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+
+  color: var(--text-lt);
+}
+
+
+/* DARK TEXT WHEN OVER LIGHT HERO */
+
+.site-header.on-light .nav-logo,
+.site-header.on-light .nav-links a {
+  color: var(--text-dk);
+}
+
+.site-header.on-light .nav-cta {
+  background: var(--text-dk);
+  color: var(--text-lt);
+}
+
+
+/* NAV LINKS */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+
+  color: var(--text-lt);
+  opacity: 0.85;
+
+  transition: opacity 0.2s;
+}
+
+.nav-links a:hover {
+  opacity: 1;
+}
+
+
+/* CTA BUTTON */
+
+.nav-cta {
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  padding: 0.55rem 1.4rem;
+
+  border-radius: 50px;
+
+  background: var(--text-lt);
+  color: var(--text-dk);
+
+  letter-spacing: 0.02em;
+
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+
+.nav-cta:hover {
+  background: var(--accent);
+  color: var(--text-lt);
+  transform: scale(1.04);
+}
+
+
+.nav-hamburger {
+  display: none;
+}
+/* ── HERO SECTION ────────────────────────────────────────── */
+
+.hero {
+  position: relative;
+
+  min-height: 100vh;
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 6vw;
+
+  background: url("Barber.png") center/cover no-repeat;
+
+  color: var(--text-dk); /* black text */
+}
+
+
+/* DARK OVERLAY FOR READABILITY */
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  /* overlay removed to show original image */
+  background: transparent;
+
+  z-index: 1;
+}
+
+
+/* HERO CONTENT ABOVE IMAGE */
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+
+  max-width: 600px;
+}
+
+
+/* TITLE */
+
+.hero-title {
+  font-size: clamp(3rem, 7vw, 5rem);
+  font-weight: 800;
+
+  line-height: 1.05;
+  margin-bottom: 1.2rem;
+}
+
+
+/* PARAGRAPH */
+
+.hero-body {
+  font-size: 1.05rem;
+  line-height: 1.7;
+
+  opacity: 1;
+  margin-bottom: 2rem;
+}
+
+
+/* BUTTON */
+
+.btn-dark {
+  display: inline-block;
+
+  padding: 0.9rem 1.9rem;
+
+  border-radius: 50px;
+
+  background: var(--text-lt);
+  color: var(--text-dk);
+
+  font-weight: 600;
+  font-size: 0.9rem;
+
+  transition: transform .2s, background .2s;
+}
+
+/* hero section override: make Learn More button black */
+.hero .btn-dark {
+  background: var(--text-dk);
+  color: var(--text-lt);
+}
+
+.btn-dark:hover {
+  transform: translateY(-3px);
+  background: var(--accent);
+  color: var(--text-lt);
+}
+
+
+/* MOBILE ADJUSTMENTS */
+
+@media (max-width:768px){
+
+.hero{
+padding:0 2rem;
+text-align:center;
+justify-content:center;
+}
+
+.hero-content{
+max-width:480px;
+}
+
+}/* ── PRICING ─────────────────────────────────────────────── */
+.pricing {
+  background: var(--black);
+  padding: 6rem 2.5rem 4rem;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.pricing-header { margin-bottom: 2rem; }
+
+.section-title {
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-lt);
+  margin-bottom: 1.5rem;
+}
+
+.section-intro {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  max-width: 820px;
+}
+
+.pricing-divider,
+.gallery-divider,
+/* footer dividers removed per request */
+.footer-divider,
+.footer-bottom-line {
+  height: 0;
+  background: transparent;
+  margin: 0;
+}
+
+.service-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  padding: 2rem 0;
+}
+
+.service-img-wrap {
+  border-radius: 6px;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+}
+
+.service-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--transition);
+}
+
+.service-row:hover .service-img-wrap img { transform: scale(1.04); }
+
+.service-info h3 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--text-lt);
+  margin-bottom: 0.3rem;
+}
+
+.service-price {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 1.2rem;
+}
+
+.service-desc {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+/* ── OPENING HOURS ───────────────────────────────────────── */
+.hours {
+  background: linear-gradient(180deg, var(--cream) 0%, var(--cream-lt) 100%);
+  padding: 8rem 2.5rem;
+  text-align: center;
+  position: relative;
+}
+
+.hours-inner { position: relative; z-index: 1; }
+
+.hours-title {
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--text-dk);
+  margin-bottom: 1rem;
+}
+
+.hours-time {
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--text-dk);
+  opacity: 0.75;
+  letter-spacing: 0.01em;
+}
+
+/* ── GALLERY ─────────────────────────────────────────────── */
+.gallery {
+  background: var(--black);
+  padding: 5rem 2.5rem 0;
+}
+
+.gallery-header { max-width: 1300px; margin: 0 auto; }
+
+.section-title-light {
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-lt);
+  margin-bottom: 1.5rem;
+}
+
+.gallery-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 2.5rem;
+}
+
+.gallery-item {
+  overflow: hidden;
+  aspect-ratio: 5/7;
+  border-right: 2px solid var(--black);
+}
+
+.gallery-item:last-child { border-right: none; }
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--transition), filter 0.4s;
+  filter: grayscale(20%);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.07);
+  filter: grayscale(0%);
+}
+
+/* ── COMMITMENT ──────────────────────────────────────────── */
+.commitment {
+  background: var(--black);
+  padding: 7rem 2.5rem;
+}
+
+.commitment-inner {
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.commitment-title {
+  font-size: clamp(3rem, 8vw, 7.5rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-lt);
+  margin-bottom: 2.5rem;
+}
+
+.commitment-body {
+  font-size: 1.2rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+  max-width: 860px;
+  margin-bottom: 4rem;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  /* border-top removed to eliminate horizontal line above quality/relaxation */
+}
+
+/* row divider removed as per request */
+.values-row-divider {
+  display: none;
+}
+
+.value-item {
+  /* unified spacing for every value box */
+  padding: 3rem 2rem;
+  /* border removed per request to eliminate outline */
+}
+
+/* remove alternating offset so Quality/Creativity match Relaxation/Customer Focus */
+/* if you want a divider between columns keep the rule above; otherwise, you can adjust as needed */
+
+.value-icon {
+  width: 36px;
+  height: 36px;
+  color: var(--text-lt);
+  margin-bottom: 0.8rem;
+}
+
+.value-icon svg { width: 100%; height: 100%; }
+
+.value-item h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text-lt);
+  margin-bottom: 0.8rem;
+}
+
+.value-item p {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+/* ── FOOTER ──────────────────────────────────────────────── */
+.site-footer {
+  background: linear-gradient(160deg, var(--cream) 0%, var(--cream-lt) 100%);
+  padding: 2rem 2.5rem 4rem;
+}
+
+.footer-inner { max-width: 1300px; margin: 0 auto; }
+
+.footer-divider { background: var(--divider-light); margin-bottom: 3rem; }
+.footer-bottom-line { background: var(--divider-light); margin-top: 2rem; }
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.footer-logo {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-dk);
+  margin-bottom: 0.4rem;
+}
+
+.footer-tagline {
+  font-size: 0.9rem;
+  color: var(--text-dk);
+  opacity: 0.6;
+  margin-bottom: 1.5rem;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.social-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--text-dk);
+  color: var(--text-lt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.social-icon svg { width: 18px; height: 18px; }
+
+.social-icon:hover { background: var(--accent); transform: translateY(-3px); }
+
+.footer-contact {
+  font-size: 0.92rem;
+  line-height: 2;
+  color: var(--text-dk);
+  opacity: 0.75;
+}
+
+.footer-links {
+  font-size: 0.88rem;
+  color: var(--text-dk);
+}
+
+.footer-links a {
+  display: block;
+  text-decoration: underline;
+  margin-bottom: 0.4rem;
+  opacity: 0.75;
+  transition: opacity 0.2s;
+}
+
+.footer-links a:hover { opacity: 1; }
+
+.footer-copy {
+  margin-top: 2rem;
+  font-size: 0.82rem;
+  opacity: 0.55;
+  line-height: 1.6;
+}
+
+/* ── SCROLL REVEAL ANIMATIONS ────────────────────────────── */
+.reveal-up,
+.reveal-left,
+.reveal-right,
+.reveal-scale {
+  opacity: 0;
+  transition: opacity 0.7s var(--transition), transform 0.7s var(--transition);
+  will-change: transform, opacity;
+}
+
+.reveal-up    { transform: translateY(28px); }
+.reveal-left  { transform: translateX(-36px); }
+.reveal-right { transform: translateX(36px); }
+.reveal-scale { transform: scale(0.95) translateY(20px); }
+
+.reveal-up.visible,
+.reveal-left.visible,
+.reveal-right.visible,
+.reveal-scale.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Stagger delays */
+.delay-1 { transition-delay: 0.12s; }
+.delay-2 { transition-delay: 0.22s; }
+.delay-3 { transition-delay: 0.32s; }
+.delay-4 { transition-delay: 0.44s; }
+
+/* ── RESPONSIVE ──────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .hero-image { width: 70%; right: -80px; }
+  .service-row { gap: 2rem; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .footer-links { grid-column: 1 / -1; }
+}
+
+@media (max-width: 768px) {
+  .nav-links, .nav-cta { display: none; }
+  .nav-hamburger { display: flex; }
+
+  .hero-content { padding-top: 7rem; max-width: 100%; }
+  .hero-image { display: none; }
+
+  .service-row { grid-template-columns: 1fr; gap: 1.5rem; }
+  .service-row.reveal-right { transform: translateY(28px); }
+
+  .gallery-strip { grid-template-columns: repeat(2, 1fr); }
+
+  .values-grid { grid-template-columns: 1fr; }
+  .value-item { border-right: none; padding: 2rem 0; }
+  .value-item:nth-child(even) { padding-left: 0; border-left: none; }
+  .values-row-divider { display: none; }
+
+  .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+
+  .commitment-title { font-size: clamp(2.5rem, 10vw, 5rem); }
+}
+
+/* ── BOOKING SECTION ─────────────────────────────────────── */
+.booking {
+  padding: 6rem 1.5rem;
+  background: var(--black-2);
+}
+.booking-header {
+  max-width: 1300px;
+  margin: 0 auto 2rem;
+}
+.booking-inner {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* hide default date text until a date is picked */
+input[type="date"] {
+  color: transparent;
+}
+input[type="date"].has-value {
+  color: var(--text-dk);
+}
+
+#timeslot-select {
+  width: 70%;
+  max-width: 400px;
+  padding: 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--divider-light);
+  font-size: 1rem;
+  background: #fff;
+  color: var(--text-dk);
+  margin-top: 1rem;
+}
+
+#timeslot-select:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--accent);
+  border-color: var(--accent);
+}
+.booking-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem 2rem; /* row-gap 1.5rem for extra vertical spacing, column-gap 2rem for horizontal spacing */
+  justify-items: center;
+}
+.booking-form label {
+  font-weight: 600;
+  /* hide labels visually since placeholders used */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+.booking-form input,
+.booking-form select,
+.booking-form button {
+  padding: 0.75rem;
+  border-radius: 6px;
+  border: none;
+  width: 70%; /* shrink boxes to 70% of available width */
+  max-width: 400px;
+}
+.booking-form input,
+.booking-form select {
+  font-size: 1rem;
+}
+.booking-form input::placeholder,
+.booking-form select::placeholder {
+  font-size: 0.9rem;
+  color: #999;
+}
+.booking-form button {
+  background: var(--text-dk);
+  color: var(--text-lt);
+  cursor: pointer;
+  transition: background 0.25s, transform 0.25s;
+}
+.booking-form button:hover {
+  background: var(--accent);
+  transform: translateY(-2px);
+}
+#availableSlots{
+  margin-top:15px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.slot-btn{
+  padding:8px 14px;
+  border-radius:30px;
+  border:1px solid #ccc;
+  background:#fff;
+  cursor:pointer;
+  font-size:0.9rem;
+  transition:0.2s;
+}
+
+.slot-btn:hover{
+  background:#111;
+  color:#fff;
+}
+@media (max-width: 480px) {
+  .nav-inner { padding: 1rem 1.5rem; }
+  .pricing, .commitment { padding: 4rem 1.5rem; }
+  .gallery { padding: 4rem 1.5rem 0; }
+  .hours { padding: 6rem 1.5rem; }
+  .site-footer { padding: 1.5rem 1.5rem 3rem; }
+  .gallery-strip { grid-template-columns: 1fr 1fr; }
+}
